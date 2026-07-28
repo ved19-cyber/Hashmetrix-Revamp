@@ -21,34 +21,33 @@ const ROWS = [
 export default function ContactPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-bone">
+      {/* A header strip, not a hero. The visitor came to fill in the form, so
+          the page names itself in one line and hands the screen to the card:
+          every field is on the first screen at 1366x768 and above. */}
+      <section className="relative overflow-hidden border-b border-ash bg-bone">
         <div aria-hidden className="pointer-events-none absolute inset-0 grain text-ink" />
-        <div className="shell relative pt-14 pb-12 md:pt-20 md:pb-16">
-          <p className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-slate">
-            <span className="text-coral">Contact</span>
-            <span aria-hidden className="h-px w-8 bg-ash" />
-            <span>Replies within two business hours</span>
-          </p>
-          <h1 className="mt-7 max-w-4xl font-display text-[clamp(2.5rem,8vw,6rem)] leading-[0.9] font-semibold tracking-[-0.045em] text-balance">
-            Tell us what needs to{" "}
-            <em className="font-editorial font-normal tracking-[-0.02em] text-coral">move</em>.
+        <div className="shell relative flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 pt-6 pb-5 md:pt-8 md:pb-6">
+          <h1 className="font-display text-4xl leading-none font-semibold tracking-[-0.04em] md:text-5xl">
+            Contact
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate">
-            The more context you give us, the more useful the first reply is. Numbers welcome.
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.28em] text-slate">
+            <span className="text-coral">Replies within two business hours</span>
+            {/* Dropped where the line wraps — a rule stranded at the head of
+                the second line reads as a bullet, not a separator. */}
+            <span aria-hidden className="hidden h-px w-8 bg-ash sm:block" />
+            <span>Hayathnagar, Hyderabad</span>
           </p>
         </div>
       </section>
 
-      <Tape />
-
       {/* `items-start` so the form card hugs its own height instead of
           stretching to match the taller aside beside it. */}
-      <div className="shell grid items-start gap-10 py-14 md:py-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14">
-        <div className="rounded-sheet border border-ash bg-bone-2 p-6 md:p-10">
+      <div className="shell grid items-start gap-10 pt-6 pb-14 md:pt-8 md:pb-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="rounded-sheet border border-ash bg-bone-2 p-5 sm:p-6 md:p-8">
           <ContactForm />
         </div>
 
-        <aside className="rounded-sheet bg-ink p-6 text-bone md:p-10">
+        <aside className="rounded-sheet bg-ink p-6 text-bone md:p-8">
           <h2 className="font-display text-2xl font-semibold tracking-[-0.03em]">
             Other ways to reach us
           </h2>
@@ -123,6 +122,10 @@ export default function ContactPage() {
           </ul>
         </aside>
       </div>
+
+      {/* Below the cards: the tape is a sign-off here, not a divider, so it
+          costs nothing on the screen the form has to fit into. */}
+      <Tape />
     </>
   );
 }
