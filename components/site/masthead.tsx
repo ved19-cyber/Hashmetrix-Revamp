@@ -44,16 +44,19 @@ export function Masthead() {
       )}
     >
       <div className="shell flex h-16 items-center justify-between gap-4 md:h-20">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+        {/* The mark is a dark tile, so it is sized against the cap height of
+            the wordmark rather than the height of the bar — at the old size
+            it read as a black block with a caption next to it. */}
+        <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Image
             src="/logo-hm.png"
             alt=""
-            width={40}
-            height={40}
-            className="size-9 rounded-sheet object-cover md:size-10"
+            width={64}
+            height={64}
+            className="size-7 rounded-sheet object-cover md:size-8"
             priority
           />
-          <span className="font-display text-lg font-semibold tracking-[-0.03em] md:text-xl">
+          <span className="font-display text-xl leading-none font-semibold tracking-[-0.04em] md:text-[1.375rem]">
             HashMetrik
           </span>
         </Link>
