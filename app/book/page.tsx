@@ -16,7 +16,7 @@ export default function BookPage() {
       {/* No hero here on purpose. Everyone arriving on this page has already
           decided to book, so the first step has to be the first thing they
           see — the page states itself in one line and gets out of the way. */}
-      <div className="shell relative flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-ash pt-8 pb-5 md:pt-10">
+      <div className="shell relative flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-ash pt-6 pb-4 md:pt-8">
         <h1 className="font-display text-2xl leading-tight font-semibold tracking-[-0.035em] md:text-3xl">
           Book a free consultation
         </h1>

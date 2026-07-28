@@ -106,19 +106,22 @@ export function BookingFlow() {
   }
 
   return (
-    <div className="grid gap-12 pt-8 pb-14 md:pt-10 md:pb-20 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
+    <div className="grid gap-10 pt-6 pb-12 md:pt-8 md:pb-16 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-14">
       {/* The steps lead on every screen: the docket below is a running
           summary, and an empty one is not worth the first screenful. */}
       <div>
         <Scale step={step} />
 
-        <div className="mt-10">
+        <div className="mt-8">
           {step === 0 && (
             <StepBody
               title="What should we talk about?"
               hint="Pick the closest fit. You can change direction on the call."
             >
-              <ul className="grid gap-3 sm:grid-cols-2">
+              {/* Two up from the smallest screen, three once there is room:
+                  all six have to be choosable without scrolling, so the
+                  problem line is dropped where the height is tightest. */}
+              <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
                 {BOOKING_SERVICES.map((s) => {
                   const active = serviceId === s.id;
                   return (
@@ -128,7 +131,7 @@ export function BookingFlow() {
                         onClick={() => setServiceId(s.id)}
                         aria-pressed={active}
                         className={cn(
-                          "h-full w-full rounded-sheet border p-5 text-left transition-colors",
+                          "h-full w-full rounded-sheet border p-4 text-left transition-colors sm:p-5",
                           active
                             ? "border-ink bg-ink text-bone"
                             : "border-ash bg-bone-2 hover:border-ink",
@@ -136,18 +139,18 @@ export function BookingFlow() {
                       >
                         <span
                           className={cn(
-                            "font-mono text-[11px] uppercase tracking-[0.24em] tabular",
+                            "font-mono text-[10px] uppercase tracking-[0.24em] tabular sm:text-[11px]",
                             active ? "text-gold" : "text-coral",
                           )}
                         >
                           {s.code}
                         </span>
-                        <span className="mt-3 block font-display text-lg font-semibold tracking-[-0.02em]">
+                        <span className="mt-2 block font-display text-base leading-tight font-semibold tracking-[-0.02em] sm:mt-3 sm:text-lg">
                           {s.name}
                         </span>
                         <span
                           className={cn(
-                            "mt-1.5 block text-sm leading-relaxed",
+                            "mt-1.5 hidden text-sm leading-relaxed sm:block",
                             active ? "text-bone/60" : "text-slate",
                           )}
                         >
@@ -305,7 +308,7 @@ export function BookingFlow() {
           )}
 
           {step < 3 && (
-            <div className="mt-10 flex items-center justify-between gap-4">
+            <div className="mt-8 flex items-center justify-between gap-4">
               <BackButton onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} />
               <ActionButton
                 type="button"
@@ -383,11 +386,11 @@ function StepBody({
 }) {
   return (
     <div>
-      <h2 className="font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1] font-semibold tracking-[-0.035em]">
+      <h2 className="font-display text-[clamp(1.5rem,3.2vw,2.25rem)] leading-[1.05] font-semibold tracking-[-0.035em]">
         {title}
       </h2>
-      {hint && <p className="mt-3 text-base text-slate">{hint}</p>}
-      <div className="mt-9">{children}</div>
+      {hint && <p className="mt-2 text-sm text-slate md:text-base">{hint}</p>}
+      <div className="mt-6 md:mt-7">{children}</div>
     </div>
   );
 }
