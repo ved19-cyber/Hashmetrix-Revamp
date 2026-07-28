@@ -47,17 +47,17 @@ export default function ContactPage() {
           <ContactForm />
         </div>
 
-        <aside className="rounded-sheet bg-ink p-6 text-bone md:p-8">
-          <h2 className="font-display text-2xl font-semibold tracking-[-0.03em]">
+        <aside className="rounded-sheet bg-ink p-6 text-bone md:p-7">
+          <h2 className="font-display text-xl font-semibold tracking-[-0.03em] md:text-2xl">
             Other ways to reach us
           </h2>
 
-          <ul className="mt-7 border-t border-ash-ink">
+          <ul className="mt-6 border-t border-ash-ink">
             {ROWS.map((row) => (
               <li key={row.label} className="border-b border-ash-ink">
                 <a
                   href={row.href}
-                  className="group flex items-center gap-4 py-4 transition-colors hover:text-coral"
+                  className="group flex items-center gap-4 py-3.5 transition-colors hover:text-coral"
                 >
                   <row.icon aria-hidden className="size-4 shrink-0 text-gold" />
                   <span className="w-20 shrink-0 font-mono text-[10px] uppercase tracking-[0.22em] text-bone/40">
@@ -69,7 +69,7 @@ export default function ContactPage() {
                 </a>
               </li>
             ))}
-            <li className="flex items-start gap-4 border-b border-ash-ink py-4">
+            <li className="flex items-start gap-4 border-b border-ash-ink py-3.5">
               <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
               <span className="w-20 shrink-0 font-mono text-[10px] uppercase tracking-[0.22em] text-bone/40">
                 Studio
@@ -84,38 +84,30 @@ export default function ContactPage() {
             </li>
           </ul>
 
-          {/* Bone background so a blocked or slow embed degrades to a blank
-              sheet rather than a black hole in the middle of the card. */}
-          <div className="relative mt-8 aspect-video overflow-hidden rounded-sheet border border-ash-ink bg-bone">
-            <iframe
-              title="Map of the HashMetrik studio in Hayathnagar, Hyderabad"
-              src={`https://www.google.com/maps?q=${CONTACT.mapQuery}&output=embed`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full border-0 grayscale-[0.85] contrast-[0.95]"
-            />
-          </div>
-
-          <div className="mt-8 flex flex-col gap-3">
+          {/* Side by side: two stacked bars cost a row of height the card
+              cannot spare, and neither label needs the full width. */}
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <ActionLink href={CONTACT.whatsapp} variant="gold" arrow={false}>
               <MessageCircle aria-hidden className="size-4" />
-              WhatsApp us
+              WhatsApp
             </ActionLink>
-            <ActionLink href="/book" variant="ghost-ink">
-              Book a free consultation
+            <ActionLink href="/book" variant="ghost-ink" arrow={false}>
+              Book a call
             </ActionLink>
           </div>
 
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-ash-ink pt-6">
+          {/* Names only. The handles are a tap away on /links and in the
+              footer, and spelling them here wraps the row onto a second line. */}
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-ash-ink pt-5">
             {SOCIALS.map((s) => (
               <li key={s.code}>
                 <a
                   href={s.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-[11px] uppercase tracking-[0.22em] text-bone/50 transition-colors hover:text-coral"
+                  className="font-mono text-[10px] uppercase tracking-[0.22em] text-bone/50 transition-colors hover:text-coral"
                 >
-                  {s.code} {s.handle}
+                  {s.label}
                 </a>
               </li>
             ))}
@@ -123,8 +115,37 @@ export default function ContactPage() {
         </aside>
       </div>
 
-      {/* Below the cards: the tape is a sign-off here, not a divider, so it
-          costs nothing on the screen the form has to fit into. */}
+      {/* The map is the one thing on this page nobody needs before they have
+          written to us, so it comes off the card and runs wide below the fold
+          — bigger than it ever was in the aside, and free of height up top. */}
+      <section className="shell pb-14 md:pb-20">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ash pt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-slate">
+          <span>Studio · Hayathnagar, Hyderabad</span>
+          <a
+            href={`https://www.google.com/maps?q=${CONTACT.mapQuery}`}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-coral"
+          >
+            Open in Google Maps
+          </a>
+        </div>
+
+        {/* Bone background so a blocked or slow embed degrades to a blank
+            sheet rather than a black hole in the middle of the page. */}
+        <div className="relative mt-5 h-64 overflow-hidden rounded-sheet border border-ash bg-bone md:h-80">
+          <iframe
+            title="Map of the HashMetrik studio in Hayathnagar, Hyderabad"
+            src={`https://www.google.com/maps?q=${CONTACT.mapQuery}&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="absolute inset-0 h-full w-full border-0 grayscale-[0.85] contrast-[0.95]"
+          />
+        </div>
+      </section>
+
+      {/* The tape is a sign-off here, not a divider, so it costs nothing on
+          the screen the form has to fit into. */}
       <Tape />
     </>
   );
