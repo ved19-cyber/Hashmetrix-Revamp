@@ -85,13 +85,15 @@ export default function ContactPage() {
             </li>
           </ul>
 
-          <div className="relative mt-8 aspect-video overflow-hidden rounded-sheet border border-ash-ink">
+          {/* Bone background so a blocked or slow embed degrades to a blank
+              sheet rather than a black hole in the middle of the card. */}
+          <div className="relative mt-8 aspect-video overflow-hidden rounded-sheet border border-ash-ink bg-bone">
             <iframe
-              title="HashMetrik studio, Hayathnagar, Hyderabad"
+              title="Map of the HashMetrik studio in Hayathnagar, Hyderabad"
               src={`https://www.google.com/maps?q=${CONTACT.mapQuery}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full border-0 grayscale invert-[0.92]"
+              className="absolute inset-0 h-full w-full border-0 grayscale-[0.85] contrast-[0.95]"
             />
           </div>
 

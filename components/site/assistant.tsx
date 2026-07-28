@@ -94,7 +94,10 @@ export function Assistant() {
         className={cn(
           "fixed right-4 bottom-4 z-50 flex h-13 items-center gap-2.5 rounded-sheet px-4 md:right-8 md:bottom-8",
           "font-mono text-[11px] uppercase tracking-[0.22em] shadow-[0_10px_30px_-12px_rgba(14,14,15,0.5)]",
-          "transition-colors duration-300",
+          /* A ring, because the launcher floats over every surface on the
+             site — including the coral tape, where it would otherwise have
+             no edge at all. */
+          "ring-2 ring-bone/90 transition-colors duration-300",
           open ? "bg-ink text-bone" : "bg-coral text-bone hover:bg-ink",
         )}
       >

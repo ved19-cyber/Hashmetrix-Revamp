@@ -30,7 +30,7 @@ export function Hero() {
     <section className="relative overflow-hidden bg-bone">
       <div aria-hidden className="pointer-events-none absolute inset-0 grain text-ink" />
 
-      <div className="shell relative pt-14 pb-10 md:pt-20 md:pb-14">
+      <div className="shell relative pt-10 pb-10 md:pt-12 md:pb-12">
         <p className="rise flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-slate">
           <span className="text-coral">Hyderabad</span>
           <span aria-hidden className="hidden h-px w-8 bg-ash sm:block" />
@@ -39,8 +39,12 @@ export function Hero() {
 
         {/* The thesis. Set as three lines because the argument has three
             beats, and the serif italic lands on the only word that is a
-            claim about method. */}
-        <h1 className="rise mt-7 font-display text-[clamp(2.75rem,11.5vw,10rem)] leading-[0.86] font-semibold tracking-[-0.045em]">
+            claim about method.
+
+            The size is capped against viewport *height* as well as width:
+            sized on width alone, a 1366x768 laptop pushes the headline so far
+            down that the booking CTA falls below the fold. */}
+        <h1 className="rise mt-5 font-display text-[clamp(2.75rem,min(10.5vw,15vh),9rem)] leading-[0.88] font-semibold tracking-[-0.045em]">
           <span className="block">Growth,</span>
           <span className="block">
             <em className="font-editorial pr-[0.06em] font-normal tracking-[-0.02em] text-coral">
@@ -50,7 +54,7 @@ export function Hero() {
           <span className="block text-ink/35">Not guessed.</span>
         </h1>
 
-        <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[1.1fr_minmax(0,1fr)] md:items-end">
+        <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-[1.1fr_minmax(0,1fr)] md:items-end">
           <p className="max-w-xl text-lg leading-relaxed text-slate md:text-xl">
             We are a PR and digital marketing agency for brands that would rather read the number
             than guess at it. Strategy first, campaigns second, and a report you can check line by

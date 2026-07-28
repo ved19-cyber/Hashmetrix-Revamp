@@ -74,13 +74,18 @@ export function ContactBand() {
             </div>
 
             <div className="lg:pt-16">
-              <div className="relative aspect-square overflow-hidden rounded-sheet border border-ash-ink">
+              {/* Paper inset on the ink surface. The bone background is load
+                  bearing: an embed that is slow, blocked or offline otherwise
+                  leaves a black rectangle sitting in the middle of the
+                  section. This way the worst case is a blank sheet with the
+                  address still legible beneath it. */}
+              <div className="relative aspect-square overflow-hidden rounded-sheet border border-ash-ink bg-bone">
                 <iframe
-                  title="HashMetrik studio, Hayathnagar, Hyderabad"
+                  title="Map of the HashMetrik studio in Hayathnagar, Hyderabad"
                   src={`https://www.google.com/maps?q=${CONTACT.mapQuery}&output=embed`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="absolute inset-0 h-full w-full border-0 grayscale invert-[0.92]"
+                  className="absolute inset-0 h-full w-full border-0 grayscale-[0.85] contrast-[0.95]"
                 />
               </div>
               <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-bone/40">
