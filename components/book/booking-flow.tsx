@@ -165,7 +165,10 @@ export function BookingFlow() {
           )}
 
           {step === 1 && (
-            <StepBody title="Pick a day" hint="Weekdays and Saturdays, 10:00 to 17:00 IST.">
+            <StepBody
+              title="Pick a day"
+              hint="Weekdays and Saturdays, 10:00 to 17:00 IST. Sundays closed."
+            >
               <Calendar selected={date} onSelect={setDate} />
             </StepBody>
           )}

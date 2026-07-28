@@ -97,7 +97,7 @@ export function Calendar({
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-7 gap-1">
+      <div className="mt-4 grid grid-cols-7 gap-1">
         {WEEKDAYS.map((day, i) => (
           <div
             key={i}
@@ -128,7 +128,9 @@ export function Calendar({
               aria-pressed={isSelected}
               aria-label={formatDate(date)}
               className={cn(
-                "aspect-square rounded-sheet border font-mono text-sm tabular transition-colors",
+                /* A fixed height rather than a square: six rows of squares
+                   push the Continue button off a 768px-tall laptop. */
+                "h-10 rounded-sheet border font-mono text-sm tabular transition-colors",
                 isSelected
                   ? "border-coral bg-coral text-bone"
                   : disabled
@@ -141,10 +143,6 @@ export function Calendar({
           );
         })}
       </div>
-
-      <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-slate">
-        Sundays closed · times shown in IST
-      </p>
     </div>
   );
 }
