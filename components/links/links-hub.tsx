@@ -1,77 +1,61 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
-import { useState, type ComponentType } from "react";
-import {
-  Check,
-  Copy,
-  Globe,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Share2,
-  UserRoundPlus,
-} from "lucide-react";
+import type { ComponentType } from "react";
+import { ArrowUpRight, Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Facebook, Instagram, Linkedin, Youtube } from "@/components/site/brand-icons";
 import { ActionLink } from "@/components/site/button";
-import { CONTACT, SITE } from "@/lib/content";
+import { Accent, Section, SectionHead } from "@/components/site/section";
+import { Tape } from "@/components/site/tape";
+import { CopyButton, SaveContactButton, SharePageButton } from "@/components/links/links-actions";
+import { CONTACT, SOCIALS } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
+/**
+ * /links — the sheet.
+ *
+ * This is the page a printed QR, a bio link and a business card all land on,
+ * so it is built as the site's own spec sheet rather than a stack of buttons:
+ * every channel is a row on the tick rule, led by the code it is filed under,
+ * in the same paper-and-reading language as the rest of the site.
+ */
+
+type Tone = "bone" | "ink";
+
 type Channel = {
-  /** The row's reading — a two-to-four letter code, set in mono. */
+  /** The row's reading — the code this channel is filed under. */
   code: string;
   label: string;
-  meta: string;
+  /** The handle, number or address the row actually resolves to. */
+  value: string;
   href: string;
   Icon: ComponentType<{ className?: string }>;
   external?: boolean;
-  /** Present when the value is worth copying rather than only opening. */
+  /** Present when the value is worth keeping, not only opening. */
   copyValue?: string;
 };
 
-const FOLLOW: Channel[] = [
-  {
-    code: "IG",
-    label: "Instagram",
-    meta: "@hashmetrik",
-    href: "https://www.instagram.com/hashmetrik/",
-    Icon: Instagram,
-    external: true,
-  },
-  {
-    code: "LI",
-    label: "LinkedIn",
-    meta: "/company/hash-metrik",
-    href: "https://www.linkedin.com/company/hash-metrik/",
-    Icon: Linkedin,
-    external: true,
-  },
-  {
-    code: "YT",
-    label: "YouTube",
-    meta: "@hashmetrik",
-    href: "https://youtube.com/@hashmetrik?si=2B5vnwknXWZCygyA",
-    Icon: Youtube,
-    external: true,
-  },
-  {
-    code: "FB",
-    label: "Facebook",
-    meta: "/hashmetrik",
-    href: "https://www.facebook.com/share/1HW6VMsBoQ/?mibextid=wwXIfr",
-    Icon: Facebook,
-    external: true,
-  },
-];
+const FOLLOW_ICONS: Record<string, ComponentType<{ className?: string }>> = {
+  IG: Instagram,
+  LI: Linkedin,
+  YT: Youtube,
+  FB: Facebook,
+};
+
+/* Built from the same list the masthead, footer and contact page publish, so
+   a changed handle is changed in exactly one place. */
+const FOLLOW: Channel[] = SOCIALS.map((social) => ({
+  code: social.code,
+  label: social.label,
+  value: social.handle,
+  href: social.href,
+  Icon: FOLLOW_ICONS[social.code],
+  external: true,
+}));
 
 const REACH: Channel[] = [
-  { code: "WEB", label: "Website", meta: "hashmetrik.com", href: "/", Icon: Globe },
   {
     code: "TEL",
     label: "Call the team",
-    meta: CONTACT.phoneDisplay,
+    value: CONTACT.phoneDisplay,
     href: `tel:${CONTACT.phone}`,
     Icon: Phone,
     copyValue: CONTACT.phoneDisplay,
@@ -79,7 +63,7 @@ const REACH: Channel[] = [
   {
     code: "WA",
     label: "WhatsApp",
-    meta: CONTACT.phoneDisplay,
+    value: CONTACT.phoneDisplay,
     href: CONTACT.whatsapp,
     Icon: MessageCircle,
     external: true,
@@ -87,7 +71,7 @@ const REACH: Channel[] = [
   {
     code: "MAIL",
     label: "Email us",
-    meta: CONTACT.email,
+    value: CONTACT.email,
     href: `mailto:${CONTACT.email}`,
     Icon: Mail,
     copyValue: CONTACT.email,
@@ -95,7 +79,7 @@ const REACH: Channel[] = [
   {
     code: "ALT",
     label: "Alternate inbox",
-    meta: CONTACT.emailAlt,
+    value: CONTACT.emailAlt,
     href: `mailto:${CONTACT.emailAlt}`,
     Icon: Mail,
     copyValue: CONTACT.emailAlt,
@@ -103,220 +87,231 @@ const REACH: Channel[] = [
   {
     code: "MAP",
     label: "Visit the studio",
-    meta: "Hayathnagar, Hyderabad",
+    value: "Hayathnagar, Hyderabad",
     href: `https://www.google.com/maps?q=${CONTACT.mapQuery}`,
     Icon: MapPin,
     external: true,
   },
+  {
+    code: "WEB",
+    label: "Website",
+    value: "hashmetrik.com",
+    href: "/",
+    Icon: Globe,
+  },
 ];
 
-const SITE_LINKS = [
-  { label: "Services", href: "/#services" },
-  { label: "Who we help", href: "/#audiences" },
-  { label: "Why us", href: "/#why" },
-  { label: "Contact", href: "/contact" },
+/* The note is what each page is for — a reason to tap, not a second label. */
+const PAGES = [
+  { label: "Services", href: "/#services", note: "Six levers" },
+  { label: "Who we help", href: "/#audiences", note: "Eight sectors" },
+  { label: "Why us", href: "/#why", note: "How we work" },
+  { label: "Contact", href: "/contact", note: "Brief us" },
 ];
 
-const VCARD = [
-  "BEGIN:VCARD",
-  "VERSION:3.0",
-  "N:;HashMetrik;;;",
-  "FN:HashMetrik",
-  "ORG:HashMetrik",
-  "TITLE:PR & Digital Marketing Agency",
-  `TEL;TYPE=WORK,VOICE:${CONTACT.phone}`,
-  `EMAIL;TYPE=WORK:${CONTACT.email}`,
-  `EMAIL;TYPE=WORK:${CONTACT.emailAlt}`,
-  `URL:${SITE.url}`,
-  "ADR;TYPE=WORK:;;Flat 501 Shakuntala Residency Anand Nagar Hayathnagar;Hyderabad;Telangana;501505;India",
-  "END:VCARD",
-].join("\r\n");
+const ROW: Record<Tone, { edge: string; hover: string; icon: string; value: string; copy: string }> =
+  {
+    bone: {
+      edge: "border-ash",
+      hover: "hover:bg-ink/[0.03]",
+      icon: "text-slate",
+      value: "text-slate",
+      copy: "border-ash text-slate hover:border-coral hover:text-coral",
+    },
+    ink: {
+      edge: "border-ash-ink",
+      hover: "hover:bg-bone/[0.03]",
+      icon: "text-gold",
+      value: "text-bone/55",
+      copy: "border-ash-ink text-bone/55 hover:border-coral hover:text-coral",
+    },
+  };
 
 export function LinksHub() {
-  const [copied, setCopied] = useState<string | null>(null);
-
-  async function copy(value: string) {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(value);
-      window.setTimeout(() => setCopied((c) => (c === value ? null : c)), 2000);
-    } catch {
-      /* Clipboard unavailable — the row still opens the link on tap. */
-    }
-  }
-
-  function saveContact() {
-    const blob = new Blob([VCARD], { type: "text/vcard;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "hashmetrik.vcf";
-    anchor.click();
-    URL.revokeObjectURL(url);
-  }
-
-  async function share() {
-    const url = `${SITE.url}/links`;
-    if (typeof navigator.share === "function") {
-      try {
-        await navigator.share({ title: SITE.name, text: SITE.tagline, url });
-        return;
-      } catch {
-        /* Dismissed — fall through to copying the link. */
-      }
-    }
-    copy(url);
-  }
-
   return (
-    <div className="relative overflow-hidden bg-ink text-bone">
-      <div aria-hidden className="pointer-events-none absolute inset-0 grain text-bone" />
+    <>
+      <section className="relative overflow-hidden bg-bone">
+        <div aria-hidden className="pointer-events-none absolute inset-0 grain text-ink" />
 
-      <div className="relative mx-auto w-full max-w-lg px-5 pt-14 pb-14 sm:px-6">
-        {/* Identity */}
-        <header className="rise text-center">
-          <Image
-            src="/logo-hm.png"
-            alt=""
-            width={80}
-            height={80}
-            priority
-            className="mx-auto size-16 rounded-sheet object-cover"
-          />
-          <h1 className="mt-6 font-display text-4xl leading-none font-semibold tracking-[-0.04em] sm:text-5xl">
-            HashMetrik
+        <div className="shell relative pt-14 pb-12 md:pt-20 md:pb-16">
+          <p className="rise flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-slate">
+            <span className="text-coral">All links</span>
+            <span aria-hidden className="h-px w-8 bg-ash" />
+            <span>One tap to any channel</span>
+          </p>
+
+          <h1 className="rise mt-7 max-w-4xl font-display text-[clamp(2.5rem,8vw,6rem)] leading-[0.9] font-semibold tracking-[-0.045em] text-balance">
+            One sheet. <Accent>Every</Accent> channel.
           </h1>
-          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.28em] text-bone/50">
-            PR · Performance · SEO · Social
-          </p>
-          <p className="mx-auto mt-5 max-w-xs text-sm leading-relaxed text-bone/65">
-            {SITE.tagline} Every way to reach the studio, in one place.
-          </p>
-        </header>
 
-        {/* Primary action */}
-        <div className="rise mt-9" style={{ animationDelay: "80ms" }}>
-          <ActionLink href="/book" className="h-14 w-full">
-            Book a free consultation
-          </ActionLink>
-        </div>
-
-        {/* Utilities */}
-        <div className="rise mt-3 grid grid-cols-2 gap-3" style={{ animationDelay: "140ms" }}>
-          <button
-            type="button"
-            onClick={saveContact}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-sheet border border-ash-ink font-mono text-[11px] uppercase tracking-[0.2em] text-bone transition-colors hover:bg-bone hover:text-ink"
+          <p
+            className="rise mt-7 max-w-xl text-lg leading-relaxed text-slate"
+            style={{ animationDelay: "80ms" }}
           >
-            <UserRoundPlus aria-hidden className="size-4" />
-            Save contact
-          </button>
-          <button
-            type="button"
-            onClick={share}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-sheet border border-ash-ink font-mono text-[11px] uppercase tracking-[0.2em] text-bone transition-colors hover:bg-bone hover:text-ink"
+            Follow the studio, message the team directly, or take a free consultation slot. These
+            are the same numbers we answer every day.
+          </p>
+
+          <div
+            className="rise mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+            style={{ animationDelay: "140ms" }}
           >
-            <Share2 aria-hidden className="size-4" />
-            Share page
-          </button>
+            <ActionLink href="/book" className="h-14 px-7">
+              Book a free consultation
+            </ActionLink>
+            <SaveContactButton className="h-14 px-7" />
+            <SharePageButton className="h-14 px-7" />
+          </div>
+
+          {/* The sheet's own reading: what it holds, where it is answered
+              from, and how long a reply takes. */}
+          <p
+            className="rise mt-12 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-ash pt-6 font-mono text-[10px] uppercase tracking-[0.28em] tabular text-slate"
+            style={{ animationDelay: "200ms" }}
+          >
+            <span>{FOLLOW.length + REACH.length} channels</span>
+            <span aria-hidden className="h-px w-6 bg-ash" />
+            <span>Hyderabad 17.33°N 78.60°E</span>
+            <span aria-hidden className="h-px w-6 bg-ash" />
+            <span>Replies within two business hours</span>
+          </p>
         </div>
+      </section>
 
-        <ChannelList
-          title="Follow"
-          channels={FOLLOW}
-          copied={copied}
-          onCopy={copy}
-          delay={200}
-        />
-        <ChannelList title="Reach us" channels={REACH} copied={copied} onCopy={copy} delay={260} />
+      <Tape />
 
-        <section className="rise mt-10" style={{ animationDelay: "320ms" }}>
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.32em] text-bone/40">
-            On the site
-          </h2>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {SITE_LINKS.map((item) => (
-              <li key={item.label}>
+      <Section reading="01" label="Reach us" tone="ink">
+        <div className="py-20 md:py-28">
+          <SectionHead
+            reading="01"
+            eyebrow="Reach us"
+            tone="ink"
+            title={
+              <>
+                Straight to the <Accent>team</Accent>.
+              </>
+            }
+            desc="Phone and WhatsApp during business hours, email any time. Tap to open, or copy the value to keep."
+          />
+          <ChannelList channels={REACH} tone="ink" />
+        </div>
+      </Section>
+
+      <Section reading="02" label="Follow">
+        <div className="py-20 md:py-28">
+          <SectionHead
+            reading="02"
+            eyebrow="Follow"
+            title={
+              <>
+                Where we <Accent>publish</Accent>.
+              </>
+            }
+            desc="Campaign work, client results and the occasional teardown of something that worked — filed by network."
+          />
+          <ChannelList channels={FOLLOW} tone="bone" />
+        </div>
+      </Section>
+
+      <Section reading="03" label="The site">
+        <div className="pb-20 md:pb-28">
+          {/* No top padding: the Follow rows above already close on a full
+              band of space, and doubling it opens a hole in the sheet. */}
+          <SectionHead
+            reading="03"
+            eyebrow="On the site"
+            title={
+              <>
+                Rather read <Accent>first</Accent>?
+              </>
+            }
+            desc="The full case for working with us, in the order most people ask about it."
+            action={
+              <ActionLink href="/book" className="h-12">
+                Book a free consultation
+              </ActionLink>
+            }
+          />
+
+          <ul className="mt-14 grid border-t border-ash sm:grid-cols-2 sm:gap-x-12 md:mt-20">
+            {PAGES.map((page) => (
+              <li key={page.label} className="reveal">
                 <Link
-                  href={item.href}
-                  className="inline-flex h-10 items-center rounded-sheet border border-ash-ink px-4 text-sm text-bone/80 transition-colors hover:border-coral hover:text-coral"
+                  href={page.href}
+                  className="group flex items-center justify-between gap-6 border-b border-ash py-5 transition-colors duration-300 hover:text-coral"
                 >
-                  {item.label}
+                  <span className="font-display text-xl font-semibold tracking-[-0.03em] md:text-2xl">
+                    {page.label}
+                  </span>
+                  <span className="flex items-center gap-4">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate">
+                      {page.note}
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden
+                      className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
-        </section>
-
-        <p className="mt-12 text-center font-mono text-[10px] uppercase tracking-[0.28em] text-bone/30">
-          © {new Date().getFullYear()} HashMetrik · Hyderabad
-        </p>
-      </div>
-    </div>
+        </div>
+      </Section>
+    </>
   );
 }
 
-function ChannelList({
-  title,
-  channels,
-  copied,
-  onCopy,
-  delay,
-}: {
-  title: string;
-  channels: Channel[];
-  copied: string | null;
-  onCopy: (value: string) => void;
-  delay: number;
-}) {
+function ChannelList({ channels, tone }: { channels: Channel[]; tone: Tone }) {
+  const t = ROW[tone];
+
   return (
-    <section className="rise mt-10" style={{ animationDelay: `${delay}ms` }}>
-      <h2 className="font-mono text-[10px] uppercase tracking-[0.32em] text-bone/40">{title}</h2>
-
-      <ul className="mt-4 space-y-2.5">
-        {channels.map((channel) => (
-          <li key={channel.code} className="group relative flex items-stretch">
-            {/* The spine: coral at the top of the stack, gold at the bottom.
-                It is the same scale the rest of the site is measured on,
-                turned on its side for a single row. */}
-            <span
-              aria-hidden
-              className="w-0.5 shrink-0 rounded-l-sheet bg-gradient-to-b from-coral to-gold opacity-60 transition-opacity group-hover:opacity-100"
-            />
-
-            <a
-              href={channel.href}
-              target={channel.external ? "_blank" : undefined}
-              rel={channel.external ? "noreferrer" : undefined}
-              className="flex min-w-0 flex-1 items-center gap-4 rounded-r-sheet border border-l-0 border-ash-ink bg-ink-2 px-4 py-3.5 transition-colors group-hover:border-coral/50 group-hover:bg-ink-2/60"
-            >
-              <channel.Icon className="size-5 shrink-0 text-bone/70 transition-colors group-hover:text-coral" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium">{channel.label}</span>
-                <span className="block truncate text-xs text-bone/50">{channel.meta}</span>
-              </span>
-              <span className="shrink-0 font-mono text-[10px] tracking-[0.2em] text-bone/30">
-                {channel.code}
-              </span>
-            </a>
-
-            {channel.copyValue && (
-              <button
-                type="button"
-                onClick={() => onCopy(channel.copyValue!)}
-                className="ml-2 grid w-11 shrink-0 place-items-center rounded-sheet border border-ash-ink text-bone/60 transition-colors hover:border-coral hover:text-coral"
-              >
-                <span className="sr-only">Copy {channel.label}</span>
-                {copied === channel.copyValue ? (
-                  <Check aria-hidden className={cn("size-4 text-gold")} />
-                ) : (
-                  <Copy aria-hidden className="size-4" />
-                )}
-              </button>
+    <ul className={cn("mt-14 border-t md:mt-20", t.edge)}>
+      {channels.map((channel) => (
+        <li key={channel.code} className={cn("reveal flex items-stretch gap-3 border-b", t.edge)}>
+          <a
+            href={channel.href}
+            target={channel.external ? "_blank" : undefined}
+            rel={channel.external ? "noreferrer" : undefined}
+            className={cn(
+              /* The code lane is sized to the longest reading (MAIL) so the
+                 labels start on the same line at every width. */
+              "group grid min-w-0 flex-1 grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-3 py-5 transition-colors duration-300 md:grid-cols-[6rem_minmax(0,1fr)_auto] md:gap-8 md:py-6",
+              t.hover,
             )}
-          </li>
-        ))}
-      </ul>
-    </section>
+          >
+            <span className="font-mono text-[11px] uppercase tracking-[0.28em] tabular text-coral">
+              {channel.code}
+            </span>
+
+            <span className="flex min-w-0 items-center gap-3 md:gap-5">
+              <channel.Icon className={cn("size-5 shrink-0", t.icon)} />
+              <span className="min-w-0">
+                <span className="block font-display text-xl leading-tight font-semibold tracking-[-0.03em] md:text-2xl">
+                  {channel.label}
+                </span>
+                <span
+                  className={cn(
+                    "mt-1.5 block truncate font-mono text-[11px] tracking-[0.12em] tabular md:text-xs",
+                    t.value,
+                  )}
+                >
+                  {channel.value}
+                </span>
+              </span>
+            </span>
+
+            <ArrowUpRight
+              aria-hidden
+              className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </a>
+
+          {channel.copyValue && (
+            <CopyButton value={channel.copyValue} label={channel.label} className={t.copy} />
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
