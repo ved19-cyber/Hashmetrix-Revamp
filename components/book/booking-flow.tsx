@@ -106,11 +106,13 @@ export function BookingFlow() {
   }
 
   return (
-    <div className="grid gap-12 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
-      <div className="order-2 lg:order-1">
+    <div className="grid gap-12 pt-8 pb-14 md:pt-10 md:pb-20 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
+      {/* The steps lead on every screen: the docket below is a running
+          summary, and an empty one is not worth the first screenful. */}
+      <div>
         <Scale step={step} />
 
-        <div className="mt-12">
+        <div className="mt-10">
           {step === 0 && (
             <StepBody
               title="What should we talk about?"
@@ -321,7 +323,7 @@ export function BookingFlow() {
 
       {/* The docket. Everything chosen so far, kept visible as a running
           reading rather than hidden behind a review step. */}
-      <aside className="order-1 lg:order-2">
+      <aside>
         <div className="rounded-sheet border border-ash bg-bone-2 p-6 lg:sticky lg:top-28">
           <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-slate">
             Your booking

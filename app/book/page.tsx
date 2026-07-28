@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { BookingFlow } from "@/components/book/booking-flow";
-import { Tape } from "@/components/site/tape";
 
 export const metadata: Metadata = {
   title: "Book a free consultation",
@@ -11,31 +10,24 @@ export const metadata: Metadata = {
 
 export default function BookPage() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-bone">
-        <div aria-hidden className="pointer-events-none absolute inset-0 grain text-ink" />
-        <div className="shell relative pt-14 pb-12 md:pt-20 md:pb-16">
-          <p className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-slate">
-            <span className="text-coral">Consultation</span>
-            <span aria-hidden className="h-px w-8 bg-ash" />
-            <span>30 minutes · free · no obligation</span>
-          </p>
-          <h1 className="mt-7 max-w-4xl font-display text-[clamp(2.5rem,8vw,6rem)] leading-[0.9] font-semibold tracking-[-0.045em] text-balance">
-            Let&rsquo;s map your next{" "}
-            <em className="font-editorial font-normal tracking-[-0.02em] text-coral">quarter</em>.
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate">
-            Four short steps. You leave the call with a written growth thesis for your brand within
-            48 hours — whether or not you hire us.
-          </p>
-        </div>
-      </section>
+    <section className="relative overflow-hidden bg-bone">
+      <div aria-hidden className="pointer-events-none absolute inset-0 grain text-ink" />
 
-      <Tape />
+      {/* No hero here on purpose. Everyone arriving on this page has already
+          decided to book, so the first step has to be the first thing they
+          see — the page states itself in one line and gets out of the way. */}
+      <div className="shell relative flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-ash pt-8 pb-5 md:pt-10">
+        <h1 className="font-display text-2xl leading-tight font-semibold tracking-[-0.035em] md:text-3xl">
+          Book a free consultation
+        </h1>
+        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-slate">
+          30 minutes · <span className="text-coral">free</span> · no obligation
+        </p>
+      </div>
 
-      <div className="shell">
+      <div className="shell relative">
         <BookingFlow />
       </div>
-    </>
+    </section>
   );
 }
