@@ -4,7 +4,6 @@ import { ArrowUpRight, Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-
 import { Facebook, Instagram, Linkedin, Youtube } from "@/components/site/brand-icons";
 import { ActionLink } from "@/components/site/button";
 import { SectionLink } from "@/components/site/section-link";
-import { Tape } from "@/components/site/tape";
 import { CopyButton, SaveContactButton, SharePageButton } from "@/components/links/links-actions";
 import { CONTACT, SITE, SOCIALS } from "@/lib/content";
 
@@ -14,8 +13,8 @@ import { CONTACT, SITE, SOCIALS } from "@/lib/content";
  * A printed QR, a bio link and a business card all land here, so the page is
  * one thumb-width card: every channel a tappable row, nothing to read before
  * you can act. It earns its look from the site's own vocabulary — card stock,
- * hairlines, the metrics tape as a header band and the tick rule running down
- * the inside edge, with each group labelled by how many readings it holds.
+ * hairlines, a coral edge at the head of the sheet and the tick rule running
+ * down the inside, with each group labelled by how many readings it holds.
  */
 
 type Channel = {
@@ -111,15 +110,17 @@ export function LinksHub() {
     <div className="relative overflow-hidden bg-bone">
       <div aria-hidden className="pointer-events-none absolute inset-0 grain text-ink" />
 
-      <div className="relative mx-auto w-full max-w-xl px-4 py-10 sm:px-6 md:py-16">
+      {/* Tight to the masthead: the card is the page, and a band of empty
+          paper above it only pushes the first tappable row down the screen. */}
+      <div className="relative mx-auto w-full max-w-xl px-4 pt-5 pb-12 sm:px-6 md:pt-8 md:pb-16">
         <article className="rise overflow-hidden rounded-sheet border border-ash bg-bone-2">
-          {/* The tape, cropped to the card: the readings the agency is judged
-              on, running across the top like the header band of a form. */}
-          <Tape className="py-2.5" />
+          {/* The brand's colour as the edge of the sheet rather than a band
+              across it — enough to mark the card, quiet enough to read past. */}
+          <div aria-hidden className="h-1 bg-coral" />
 
-          <p className="flex items-center justify-between gap-4 border-b border-ash px-5 py-3 font-mono text-[10px] uppercase tracking-[0.28em] text-slate sm:px-7">
+          <p className="flex items-center justify-between gap-4 border-b border-ash px-5 py-3.5 font-mono text-[10px] uppercase tracking-[0.28em] text-slate sm:px-7">
             <span>All links</span>
-            <span className="tabular">17.33°N 78.60°E</span>
+            <span>Hyderabad, India</span>
           </p>
 
           <div className="relative px-5 pt-8 pb-9 pl-11 sm:px-7 sm:pt-10 sm:pl-16">
@@ -137,7 +138,7 @@ export function LinksHub() {
                 width={96}
                 height={96}
                 priority
-                className="size-14 rounded-sheet border border-ash object-cover"
+                className="size-12 rounded-sheet object-cover"
               />
               <h1 className="mt-5 font-display text-4xl leading-none font-semibold tracking-[-0.04em]">
                 HashMetrik
