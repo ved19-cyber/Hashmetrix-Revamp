@@ -112,7 +112,10 @@ export function BookingFlow() {
       <div>
         <Scale step={step} />
 
-        <div className="mt-8">
+        {/* The rhythm of the flow is read off the viewport height: a laptop
+            at 720 compresses so a six-row month still clears the fold, and
+            anything taller keeps the site's normal spacing. */}
+        <div className="mt-[clamp(1.25rem,3.4vh,2rem)]">
           {step === 0 && (
             <StepBody
               title="What should we talk about?"
@@ -311,7 +314,7 @@ export function BookingFlow() {
           )}
 
           {step < 3 && (
-            <div className="mt-8 flex items-center justify-between gap-4">
+            <div className="mt-[clamp(1rem,2.6vh,1.5rem)] flex items-center justify-between gap-4">
               <BackButton onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} />
               <ActionButton
                 type="button"
@@ -393,7 +396,7 @@ function StepBody({
         {title}
       </h2>
       {hint && <p className="mt-2 text-sm text-slate md:text-base">{hint}</p>}
-      <div className="mt-6 md:mt-7">{children}</div>
+      <div className="mt-[clamp(1rem,2.6vh,1.5rem)]">{children}</div>
     </div>
   );
 }

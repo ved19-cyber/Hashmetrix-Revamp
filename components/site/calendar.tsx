@@ -68,6 +68,10 @@ export function Calendar({
   /* Never let the visitor page back into months that hold no bookable day. */
   const atFirstMonth = year === today.getFullYear() && month === today.getMonth();
 
+  /* Every month is drawn on six rows, whether or not it needs them, so the
+     grid — and the Continue button under it — hold still while paging. */
+  const trailing = 42 - blanks - daysInMonth;
+
   const shift = (delta: number) => setCursor(new Date(year, month + delta, 1));
 
   return (
@@ -97,19 +101,19 @@ export function Calendar({
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-7 gap-1">
+      <div className="mt-3 grid grid-cols-7 gap-1">
         {WEEKDAYS.map((day, i) => (
           <div
             key={i}
             aria-hidden
-            className="pb-2 text-center font-mono text-[10px] tracking-[0.2em] text-slate"
+            className="pb-1 text-center font-mono text-[10px] tracking-[0.2em] text-slate"
           >
             {day}
           </div>
         ))}
 
         {Array.from({ length: blanks }, (_, i) => (
-          <div key={`blank-${i}`} />
+          <div key={`lead-${i}`} />
         ))}
 
         {Array.from({ length: daysInMonth }, (_, i) => {
@@ -128,9 +132,11 @@ export function Calendar({
               aria-pressed={isSelected}
               aria-label={formatDate(date)}
               className={cn(
-                /* A fixed height rather than a square: six rows of squares
-                   push the Continue button off a 768px-tall laptop. */
-                "h-10 rounded-sheet border font-mono text-sm tabular transition-colors",
+                /* The cell height is read off the viewport rather than the
+                   cell width: a 31-day month that opens on a Saturday needs
+                   six rows, and six rows of squares put Continue below the
+                   fold on a laptop. Floored at 36px so it stays tappable. */
+                "h-[clamp(2rem,4.4vh,2.75rem)] rounded-sheet border font-mono text-sm tabular transition-colors",
                 isSelected
                   ? "border-coral bg-coral text-bone"
                   : disabled
@@ -142,6 +148,10 @@ export function Calendar({
             </button>
           );
         })}
+
+        {Array.from({ length: trailing }, (_, i) => (
+          <div key={`trail-${i}`} aria-hidden className="h-[clamp(2rem,4.4vh,2.75rem)]" />
+        ))}
       </div>
     </div>
   );
