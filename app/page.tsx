@@ -5,6 +5,7 @@ import { Services } from "@/components/home/services";
 import { Why } from "@/components/home/why";
 import { Faq } from "@/components/home/faq";
 import { ContactBand } from "@/components/home/contact-band";
+import { SectionScroll } from "@/components/site/section-link";
 import { FAQS, SITE } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -28,6 +29,9 @@ const faqSchema = {
 export default function HomePage() {
   return (
     <>
+      {/* Picks up a section chosen from another page, so those links land on
+          the section without carrying a fragment into the URL. */}
+      <SectionScroll />
       <Hero />
       <Audiences />
       <Services />

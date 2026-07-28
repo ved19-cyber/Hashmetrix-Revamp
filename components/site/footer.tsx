@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { CONTACT, SITE, SOCIALS } from "@/lib/content";
 import { ActionLink } from "./button";
+import { SectionLink } from "./section-link";
 
 const COMPANY = [
   { label: "Services", href: "/#services" },
@@ -42,9 +42,9 @@ export function Footer() {
           <FooterColumn title="Company">
             {COMPANY.map((item) => (
               <li key={item.label}>
-                <Link href={item.href} className="transition-colors hover:text-coral">
+                <SectionLink href={item.href} className="transition-colors hover:text-coral">
                   {item.label}
-                </Link>
+                </SectionLink>
               </li>
             ))}
           </FooterColumn>
@@ -52,9 +52,9 @@ export function Footer() {
           <FooterColumn title="Services">
             {SERVICE_LINKS.map((label) => (
               <li key={label}>
-                <Link href="/#services" className="transition-colors hover:text-coral">
+                <SectionLink href="/#services" className="transition-colors hover:text-coral">
                   {label}
-                </Link>
+                </SectionLink>
               </li>
             ))}
           </FooterColumn>

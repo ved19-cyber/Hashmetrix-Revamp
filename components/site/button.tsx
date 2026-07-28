@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { SectionLink } from "@/components/site/section-link";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "outline" | "ghost-ink" | "gold";
@@ -50,6 +51,16 @@ export function ActionLink({
         {children}
         {arrow && <Arrow />}
       </a>
+    );
+  }
+
+  /* Anchors into the home page scroll without writing a fragment. */
+  if (href.includes("#")) {
+    return (
+      <SectionLink href={href} className={classes} {...rest}>
+        {children}
+        {arrow && <Arrow />}
+      </SectionLink>
     );
   }
 

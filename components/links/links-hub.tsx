@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ComponentType } from "react";
 import { ArrowUpRight, Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Facebook, Instagram, Linkedin, Youtube } from "@/components/site/brand-icons";
 import { ActionLink } from "@/components/site/button";
+import { SectionLink } from "@/components/site/section-link";
 import { Tape } from "@/components/site/tape";
 import { CopyButton, SaveContactButton, SharePageButton } from "@/components/links/links-actions";
 import { CONTACT, SITE, SOCIALS } from "@/lib/content";
@@ -170,12 +170,12 @@ export function LinksHub() {
               <ul className="mt-4 flex flex-wrap gap-2">
                 {PAGES.map((page) => (
                   <li key={page.label}>
-                    <Link
+                    <SectionLink
                       href={page.href}
                       className="inline-flex h-10 items-center rounded-sheet border border-ash px-4 font-mono text-[11px] uppercase tracking-[0.18em] text-slate transition-colors duration-300 hover:border-coral hover:text-coral"
                     >
                       {page.label}
-                    </Link>
+                    </SectionLink>
                   </li>
                 ))}
               </ul>

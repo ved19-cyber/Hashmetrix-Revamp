@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { NAV, SOCIALS } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { ActionLink } from "./button";
+import { SectionLink } from "./section-link";
 
 export function Masthead() {
   const [open, setOpen] = useState(false);
@@ -59,13 +60,13 @@ export function Masthead() {
 
         <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
           {NAV.map((item) => (
-            <Link
+            <SectionLink
               key={item.label}
               href={item.href}
               className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate transition-colors hover:text-ink"
             >
               {item.label}
-            </Link>
+            </SectionLink>
           ))}
         </nav>
 
@@ -105,7 +106,7 @@ export function Masthead() {
         >
           <nav aria-label="Mobile" className="shell flex flex-col py-8">
             {NAV.map((item, i) => (
-              <Link
+              <SectionLink
                 key={item.label}
                 href={item.href}
                 onClick={() => setOpen(false)}
@@ -115,7 +116,7 @@ export function Masthead() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {item.label}
-              </Link>
+              </SectionLink>
             ))}
 
             <ActionLink href="/book" className="mt-8 h-14" onClick={() => setOpen(false)}>
