@@ -165,6 +165,18 @@
   }
 }
 
+/* The one blinking element on the site: a panel that is powered on. Slow
+   enough to read as a pilot light rather than an alert. */
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
 /* ==========================================================================
    Paper grain
    A faint ruled grain sized to the tick pitch, so page, rule and texture all
@@ -189,6 +201,7 @@
   }
 
   .tape-track,
+  .pulse-dot,
   .rise {
     animation: none !important;
   }
